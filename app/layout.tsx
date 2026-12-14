@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gustavo | Desenvolvedor de Software",
+  title: "Gustavo | Desenvolvedor de Software & Analista de TI",
   description:
     "Portfólio de Gustavo: projetos, habilidades e contato. Veja o que eu ando construindo.",
 };

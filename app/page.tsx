@@ -4,10 +4,10 @@ import { USUARIO, buscarRepos } from "./lib/github";
 
 // Edite estes textos para refletir você. São o que o recrutador lê primeiro.
 const NOME = "Gustavo";
-const CARGO = "Desenvolvedor de Software";
+const CARGO = "Desenvolvedor de Software & Analista de TI";
 const EMAIL = "ghnobresilva@gmail.com";
 const RESUMO =
-  "Transformo ideias em produtos que funcionam: de portais e APIs a apps mobile e ferramentas com IA, integrando LLMs aos produtos. Aprendo construindo, e tudo que está aqui eu fiz do zero.";
+  "Transformo ideias em produtos que funcionam: de portais e APIs a apps mobile e ferramentas com IA, integrando LLMs aos produtos. Também cuido da infraestrutura de TI no dia a dia: servidores Windows Server, redes, computadores e suporte aos usuários.";
 
 const HABILIDADES: { grupo: string; icone: string; itens: string[] }[] = [
   { grupo: "Web", icone: "◐", itens: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
@@ -16,12 +16,44 @@ const HABILIDADES: { grupo: string; icone: string; itens: string[] }[] = [
   { grupo: "IA", icone: "◑", itens: ["LLMs", "IA aplicada", "Automação"] },
 ];
 
+const INFRA: { titulo: string; texto: string; icone: string }[] = [
+  {
+    titulo: "Windows Server",
+    texto:
+      "Administração e gerenciamento de servidores Windows Server da empresa.",
+    icone: "▣",
+  },
+  {
+    titulo: "Cabeamento estruturado",
+    texto: "Passagem e organização de cabos de rede nos setores da empresa.",
+    icone: "⌁",
+  },
+  {
+    titulo: "Manutenção de computadores",
+    texto: "Manutenção preventiva e corretiva de computadores e periféricos.",
+    icone: "⚙",
+  },
+  {
+    titulo: "Suporte a usuários",
+    texto: "Atendimento e resolução de chamados dos usuários dos setores.",
+    icone: "☎",
+  },
+];
+
 const DESTAQUES: {
   titulo: string;
   texto: string;
   tags: string[];
   cor: string;
+  link?: string;
 }[] = [
+  {
+    titulo: "vidrobus.com.br",
+    texto: "Site da Vidrobus, projeto desenvolvido por mim.",
+    tags: ["Web", "Site"],
+    cor: "from-rose-400 to-orange-400",
+    link: "https://vidrobus.com.br",
+  },
   {
     titulo: "Portal Vidrobus",
     texto: "Portal web da Vidrobus, desenvolvido para uso real da empresa.",
@@ -67,11 +99,12 @@ const DESTAQUES: {
 
 const TECNOLOGIAS = [
   "Next.js", "React", "TypeScript", "Tailwind", "Laravel", "PHP", "C#",
-  "ASP.NET", "React Native", "Expo", "LLMs", "Git", "APIs REST",
+  "ASP.NET", "React Native", "Expo", "LLMs", "Windows Server", "Redes", "Git", "APIs REST",
 ];
 
 const NAV = [
   { href: "#habilidades", label: "Habilidades" },
+  { href: "#infra", label: "Infraestrutura" },
   { href: "#destaques", label: "Projetos" },
   { href: "#projetos", label: "GitHub" },
   { href: "#contato", label: "Contato" },
@@ -253,9 +286,28 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* Infraestrutura e suporte */}
+        <section id="infra" className="scroll-mt-24 py-24">
+          <Titulo n="02">Infraestrutura e suporte</Titulo>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {INFRA.map((it, i) => (
+              <div
+                key={it.titulo}
+                data-reveal
+                style={{ "--d": `${i * 0.08}s` } as React.CSSProperties}
+                className="card flex flex-col gap-3 rounded-2xl p-6"
+              >
+                <span className="texto-gradiente text-3xl">{it.icone}</span>
+                <h3 className="text-lg font-semibold">{it.titulo}</h3>
+                <p className="text-sm leading-6 text-zinc-400">{it.texto}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Destaques */}
         <section id="destaques" className="scroll-mt-24 py-24">
-          <Titulo n="02">Projetos em destaque</Titulo>
+          <Titulo n="03">Projetos em destaque</Titulo>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {DESTAQUES.map((d, i) => (
               <div
@@ -280,6 +332,16 @@ export default async function Home() {
                     </li>
                   ))}
                 </ul>
+                {d.link && (
+                  <a
+                    href={d.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-accent-2 hover:underline"
+                  >
+                    Visitar site ↗
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -288,7 +350,7 @@ export default async function Home() {
         {/* Repositórios do GitHub */}
         <section id="projetos" className="scroll-mt-24 py-24">
           <div className="flex items-end justify-between gap-4">
-            <Titulo n="03">No GitHub</Titulo>
+            <Titulo n="04">No GitHub</Titulo>
             <Link
               href="/projetos"
               className="mb-12 text-sm text-zinc-400 transition-colors hover:text-foreground"
@@ -326,7 +388,7 @@ export default async function Home() {
             data-reveal
             className="card rounded-3xl p-10 text-center sm:p-20"
           >
-            <p className="numero mb-3 text-sm">04 /</p>
+            <p className="numero mb-3 text-sm">05 /</p>
             <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
               Vamos <span className="texto-gradiente">conversar</span>?
             </h2>
