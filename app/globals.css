@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07070c;
+  --foreground: #ededf2;
+  --accent: #8b5cf6;
+  --accent-2: #22d3ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Nebulosa e estrelas (movidas pelo componente Nebula) */
+.nebula-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.estrelas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.estrelas-m {
+  width: 2px;
+  height: 2px;
+}
+
+.estrelas-g {
+  width: 3px;
+  height: 3px;
+}
+
+.texto-gradiente {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Holofote que segue o mouse dentro do card */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(139 92 246 / 0.22),
+    rgb(34 211 238 / 0.06) 45%,
+    transparent 70%
+  );
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(139 92 246 / 0.5);
+  box-shadow: 0 18px 50px -18px rgb(139 92 246 / 0.5);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card > * {
+  position: relative;
+}
+
+/* Revelação ao rolar */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.reveal-ready [data-reveal].visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Faixa rolante de tecnologias */
+@keyframes rolar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-trilho {
+  display: flex;
+  width: max-content;
+  animation: rolar 38s linear infinite;
+}
+
+.marquee:hover .marquee-trilho {
+  animation-play-state: paused;
+}
+
+/* Linha do tempo / numeração */
+.numero {
+  font-family: var(--font-geist-mono), monospace;
+  color: var(--accent-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-trilho {
+    animation: none;
+  }
+}
+
+.chip {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.05);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animar {
+  animation: subir 0.7s ease both;
+}
