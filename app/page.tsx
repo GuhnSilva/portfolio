@@ -3,7 +3,10 @@ import RepoCard from "./components/RepoCard";
 import { USUARIO, buscarRepos } from "./lib/github";
 
 // Edite estes textos para refletir você. São o que o recrutador lê primeiro.
-const NOME = "Gustavo";
+const NOME = "Gustavo Henrique";
+const NOME_CURTO = "Gustavo";
+const FORMACAO = "Estudante de Análise e Desenvolvimento de Sistemas (4º semestre)";
+const LINKEDIN = "https://www.linkedin.com/in/gustavo-henrique-150a89307";
 const CARGO = "Desenvolvedor de Software & Analista de TI";
 const EMAIL = "ghnobresilva@gmail.com";
 const RESUMO =
@@ -134,7 +137,7 @@ export default async function Home() {
       <nav className="sticky top-0 z-20 border-b border-white/5 bg-background/60 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a href="#" className="text-lg font-semibold tracking-tight">
-            {NOME}
+            {NOME_CURTO}
             <span className="texto-gradiente">.</span>
           </a>
           <ul className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
@@ -180,6 +183,12 @@ export default async function Home() {
             >
               {CARGO}
             </h2>
+            <p
+              className="animar -mt-3 text-sm text-zinc-500"
+              style={{ animationDelay: "0.25s" }}
+            >
+              {FORMACAO}
+            </p>
             <p
               className="animar max-w-xl text-lg leading-8 text-zinc-400"
               style={{ animationDelay: "0.3s" }}
@@ -394,11 +403,19 @@ export default async function Home() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-zinc-400">
               Aberto a oportunidades e novos projetos. Me chame por e-mail ou
-              veja meu código no GitHub.
+              LinkedIn, ou veja meu código no GitHub.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a href={`mailto:${EMAIL}`} className={BOTAO_PRINCIPAL}>
                 {EMAIL}
+              </a>
+              <a
+                href={LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card inline-flex h-12 items-center rounded-full px-7 font-medium"
+              >
+                LinkedIn ↗
               </a>
               <a
                 href={`https://github.com/${USUARIO}`}
