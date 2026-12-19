@@ -13,8 +13,8 @@ const RESUMO =
   "Transformo ideias em produtos que funcionam: de portais e APIs a apps mobile e ferramentas com IA, integrando LLMs aos produtos. Também cuido da infraestrutura de TI no dia a dia: servidores Windows Server, redes, computadores e suporte aos usuários.";
 
 const HABILIDADES: { grupo: string; icone: string; itens: string[] }[] = [
-  { grupo: "Web", icone: "◐", itens: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
-  { grupo: "Back-end", icone: "◧", itens: ["Laravel (PHP)", "C#", "ASP.NET", "APIs REST"] },
+  { grupo: "Web", icone: "◐", itens: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PWA"] },
+  { grupo: "Back-end", icone: "◧", itens: ["Laravel (PHP)", "C#", "ASP.NET", "APIs REST", "Supabase"] },
   { grupo: "Mobile", icone: "◨", itens: ["React Native", "Expo"] },
   { grupo: "IA", icone: "◑", itens: ["LLMs", "IA aplicada", "Automação"] },
 ];
@@ -85,6 +85,13 @@ const DESTAQUES: {
     cor: "from-emerald-400 to-cyan-500",
   },
   {
+    titulo: "Mensal do Fut",
+    texto:
+      "PWA instalável para o futebol mensal do grupo: presença em tempo real, sorteio de times sem repetir parcerias, mensalidade e votação mensal que evolui as cartas dos jogadores.",
+    tags: ["PWA", "React", "Supabase", "TypeScript"],
+    cor: "from-lime-400 to-emerald-500",
+  },
+  {
     titulo: "LojaRetro",
     texto:
       "Loja virtual em ASP.NET, feita para praticar back-end, banco de dados e fluxo de compra.",
@@ -102,7 +109,7 @@ const DESTAQUES: {
 
 const TECNOLOGIAS = [
   "Next.js", "React", "TypeScript", "Tailwind", "Laravel", "PHP", "C#",
-  "ASP.NET", "React Native", "Expo", "LLMs", "Windows Server", "Redes", "Git", "APIs REST",
+  "ASP.NET", "React Native", "Expo", "PWA", "Supabase", "LLMs", "Windows Server", "Redes", "Git", "APIs REST",
 ];
 
 const NAV = [
